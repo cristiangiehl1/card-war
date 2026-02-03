@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #21262d;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-glow: rgba(16, 185, 129, 0.3);
+  --text-primary: #f0f6fc;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+  --border: #30363d;
+  --card-red: #ef4444;
+  --card-black: #1f2937;
+  --winner: #fbbf24;
+  --loser: #ef4444;
+}
+
+body {
+  font-family: 'Exo 2', sans-serif;
+  background: var(--bg-primary);
+  background-image:
+    radial-gradient(
+      ellipse at top,
+      rgba(16, 185, 129, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at bottom,
+      rgba(16, 185, 129, 0.05) 0%,
+      transparent 50%
+    );
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Game Container */
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 2rem 1rem;
+  gap: 1.5rem;
+}
+
+/* Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 0.75rem 1rem;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.btn-new-deck {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 0.625rem 1.25rem;
+  border-radius: 8px;
+  font-family: 'Exo 2', sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-new-deck:hover {
+  background: var(--bg-primary);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.remaining {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.remaining span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Header */
+.game-header {
+  text-align: center;
+}
+
+.game-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    var(--text-primary) 0%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Score Display */
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.score-display.computer {
+  border-color: var(--card-red);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.15);
+}
+
+.score-display.player {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.score-label {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.score-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.score-display.computer .score-value {
+  color: var(--card-red);
+}
+
+.score-display.player .score-value {
+  color: var(--accent);
+}
+
+/* Cards Area */
+.cards-area {
+  display: flex;
+  flex-direction: column; /* cada item em coluna */
+  align-items: center;
+  gap: 24px; /* espaço entre player-cards, VS, etc */
+  width: 100%;
+}
+
+.player-cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background-color: #059669;
+  padding: 12px;
+  border-radius: 20px;
+  width: 100%;
+  min-height: 140px;
+  max-width: 600px; /* largura máxima fixa */
+}
+
+.card-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* width: 64px;    */
+  /* height: 64px; */
+
+  border-radius: 8px;
+  border: 1px solid black;
+}
+
+.card-wrapper svg {
+  height: 120px;
+  width: 120px;
+  /* background-color: red; */
+}
+
+.vs-text {
+  font-size: 18px;
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.card-slot.winner {
+  border-color: var(--winner);
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.3);
+}
+
+.card-slot.loser {
+  border-color: var(--loser);
+  opacity: 0.7;
+}
+
+.card-slot-label {
+  position: absolute;
+  bottom: -2rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Playing Card */
+.playing-card {
+  width: 130px;
+  height: 182px;
+  background: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.75rem;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.3),
+    0 10px 20px rgba(0, 0, 0, 0.2);
+  animation: cardDeal 0.3s ease-out;
+  position: relative;
+}
+
+@keyframes cardDeal {
+  from {
+    transform: scale(0.8) translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.playing-card.red {
+  color: var(--card-red);
+}
+
+.playing-card.black {
+  color: var(--card-black);
+}
+
+.card-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.card-corner.top {
+  align-self: flex-start;
+}
+
+.card-corner.bottom {
+  align-self: flex-end;
+  transform: rotate(180deg);
+}
+
+.card-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-suit {
+  font-size: 1rem;
+}
+
+.card-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+}
+
+/* Result Message */
+.result-message {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.result-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+  animation: resultPop 0.3s ease-out;
+}
+
+@keyframes resultPop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.result-text.player1 {
+  background: rgba(16, 185, 129, 0.2);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.result-text.player2 {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--card-red);
+  border: 1px solid var(--card-red);
+}
+
+.result-text.tie {
+  background: rgba(251, 191, 36, 0.2);
+  color: var(--winner);
+  border: 1px solid var(--winner);
+}
+
+/* Draw Button */
+.btn-draw {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-hover) 100%
+  );
+  color: var(--bg-primary);
+  border: none;
+  padding: 1rem 3rem;
+  border-radius: 12px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btn-draw:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--accent-glow);
+}
+
+.btn-draw:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-draw:disabled {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Game Over Overlay */
+.game-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(13, 17, 23, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.game-over-content {
+  text-align: center;
+  padding: 3rem;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  border: 2px solid var(--border);
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.game-over-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.game-over-title.win {
+  color: var(--accent);
+}
+
+.game-over-title.lose {
+  color: var(--card-red);
+}
+
+.game-over-title.tie {
+  color: var(--winner);
+}
+
+.final-score {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.final-score span {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.player-score {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btn-play-again {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-hover) 100%
+  );
+  color: var(--bg-primary);
+  border: none;
+  padding: 1rem 2.5rem;
+  border-radius: 10px;
+  font-family: 'Exo 2', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 0.2s ease;
+}
+
+.btn-play-again:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--accent-glow);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .game-container {
+    padding: 1rem 0.5rem;
+    gap: 1rem;
+  }
+
+  .game-title {
+    font-size: 1.75rem;
+  }
+
+  .cards-area {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1rem;
+  }
+
+  .card-slot {
+    width: 110px;
+    height: 154px;
+  }
+
+  .playing-card {
+    width: 100px;
+    height: 140px;
+    padding: 0.5rem;
+  }
+
+  .card-value {
+    font-size: 1rem;
+  }
+
+  .card-suit {
+    font-size: 0.875rem;
+  }
+
+  .card-center {
+    font-size: 2rem;
+  }
+
+  .btn-draw {
+    padding: 0.875rem 2rem;
+    font-size: 1rem;
+  }
+}
